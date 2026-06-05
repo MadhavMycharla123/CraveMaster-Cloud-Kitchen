@@ -1,0 +1,90 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Outfit", sans-serif;
+  --font-serif: "Playfair Display", serif;
+  
+  --color-brand-black: #08080A;
+  --color-brand-dark: #121216;
+  --color-brand-card: #18181F;
+  --color-brand-orange: #FF5A1F;
+  --color-brand-yellow: #FFC72C;
+  --color-brand-gray: #202026;
+  --color-brand-silver: #A1A1A6;
+  --color-brand-light: #F5F5F7;
+  
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-spin-slow: spin 12s linear infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+@utility glass-panel {
+  background: rgba(24, 24, 31, 0.7);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+@utility glass-card {
+  background: rgba(18, 18, 22, 0.65);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 90, 31, 0.1);
+  box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.7);
+}
+
+@utility glass-card-hover {
+  background: rgba(24, 24, 31, 0.8);
+  border-color: rgba(255, 90, 31, 0.25);
+  box-shadow: 0 15px 45px -10px rgba(255, 90, 31, 0.15);
+}
+
+@utility orange-glow {
+  box-shadow: 0 0 25px rgba(255, 90, 31, 0.35);
+}
+
+@utility orange-glow-text {
+  text-shadow: 0 0 10px rgba(255, 90, 31, 0.5);
+}
+
+@utility text-gradient {
+  background: linear-gradient(135deg, var(--color-brand-orange) 0%, var(--color-brand-yellow) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+body {
+  background-color: var(--color-brand-black);
+  color: var(--color-brand-light);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-brand-black);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-brand-gray);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-brand-orange);
+}
+
+/* Custom styles for masonry and slides */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
