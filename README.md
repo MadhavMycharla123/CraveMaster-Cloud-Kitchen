@@ -1,3 +1,53 @@
+# 🍔 CraveMaster Cloud Kitchen
+
+🚀 Live Site: https://cravemaster.netlify.app/
+
+CraveMaster Cloud Kitchen is a modern, responsive food delivery web application designed for a cloud kitchen business. It offers a smooth user experience for browsing menus, placing orders, and exploring delicious food items with a clean UI and mobile-first design.
+
+---
+
+## 📌 About the Project
+
+CraveMaster Cloud Kitchen is built for a real-world food delivery use case in **Visakhapatnam, India**. The platform focuses on fast browsing, attractive food presentation, and seamless user interaction.
+
+Whether users are craving snacks, meals, or late-night food, CraveMaster provides an intuitive ordering experience.
+
+---
+
+## ✨ Features
+
+- 🍕 Modern responsive UI (mobile-first design)
+- 🛒 Interactive food menu system
+- 🔍 Easy navigation and category browsing
+- 🧾 Smooth ordering flow UI
+- ⚡ Fast loading performance
+- 🎨 Clean and attractive food presentation
+- 📱 Fully responsive across devices
+
+---
+
+## 🛠️ Tech Stack
+
+- HTML5
+- CSS3
+- JavaScript (Vanilla)
+- Netlify (Hosting & Deployment)
+
+---
+
+## 📂 Project Structure
+
+CraveMaster/
+│
+├── index.html
+├── style.css
+├── script.js
+├── assets/
+│ ├── images/
+│ └── icons/
+└── README.md
+
+
 # React + Vite
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
