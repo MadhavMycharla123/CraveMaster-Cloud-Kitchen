@@ -6,6 +6,8 @@ const Menu = () => {
   const { addToCart, orderSingleItemOnWhatsApp } = useCart();
   const [activeTab, setActiveTab] = useState('pizzas');
 
+  const [query,setQuery] = useState('');
+  const [sort,setSort] = useState('menu');
   const menuItems = {
     pizzas: [
       { id: 'p1', name: 'Veg Supreme Pizza', price: 169, description: 'Topped with double mozzarella, olives, sweet corn, bell peppers, onions and fresh basil.', category: 'pizzas', badge: 'Popular', image: '/pizza_veg_supreme.png' },
@@ -43,6 +45,12 @@ const Menu = () => {
     { id: 'milkshakes', name: 'Milkshakes' },
   ];
 
+  const terms = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const visible = (terms.length ? Object.values(menuItems).flat() : menuItems[activeTab]).filter(item => {
+    const text = [item.name,item.description,item.category].join(' ').toLowerCase();
+    return terms.every(term => text.includes(term));
+  });
+  if (sort !== 'menu') visible.sort((a,b) => sort === 'low' ? a.price-b.price : b.price-a.price);
   return (
     <section id="menu" className="py-20 bg-brand-black relative">
       <div className="absolute top-1/4 right-0 w-80 h-80 rounded-full bg-brand-orange/5 blur-[100px] pointer-events-none" />
@@ -56,23 +64,26 @@ const Menu = () => {
             OUR SPECIALTIES
           </span>
           <h2 className="text-3xl sm:text-5xl font-black tracking-tight text-brand-light font-serif">
-            Explore CraveMaster Menu
+            What are you craving?
           </h2>
           <div className="h-1 w-20 bg-gradient-to-r from-brand-orange to-brand-yellow mx-auto rounded-full mt-4" />
           <p className="text-brand-silver text-sm sm:text-base pt-2">
-            Cooked with hygiene, packed with care, and served hot. Select your favorite items to build your customized WhatsApp order.
+            Browse a category or search the full menu. Add dishes to your cart and review your order before sending it on WhatsApp.
           </p>
         </div>
 
-        {/* Categories Tab Navigation */}
+        <div className="mx-auto max-w-3xl rounded-2xl bg-brand-gray/40 border border-white/10 p-3 mb-5 flex flex-wrap gap-3">
+          <input type="search" aria-label="Search all dishes" className="bg-brand-black text-white rounded-xl flex-1 min-w-0 w-full p-3 border border-white/20 focus:ring-2 focus:ring-brand-orange" style={{flexBasis:240}} placeholder="Search all dishes, e.g. paneer" value={query} onChange={e=>setQuery(e.target.value)} />
+          <select aria-label="Sort dishes" className="bg-brand-black text-white border border-white/20 rounded-xl px-4 py-3" value={sort} onChange={e=>setSort(e.target.value)}><option value="menu">Menu order</option><option value="low">Lowest price first</option><option value="high">Highest price first</option></select>
+        </div>
         <div className="flex justify-center mb-12">
           <div className="flex space-x-1 bg-brand-gray/40 border border-white/5 p-1 rounded-2xl max-w-full overflow-x-auto no-scrollbar">
             {tabs.map((tab) => (
               <button
                 key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
+                aria-pressed={!terms.length && activeTab === tab.id} onClick={() => {setQuery('');setActiveTab(tab.id)}}
                 className={`px-6 py-3 rounded-xl text-sm font-bold transition-all duration-300 whitespace-nowrap cursor-pointer ${
-                  activeTab === tab.id
+                  !terms.length && activeTab === tab.id
                     ? 'bg-brand-orange text-brand-black shadow-lg shadow-brand-orange/25 font-black'
                     : 'text-brand-silver hover:text-brand-light hover:bg-white/5'
                 }`}
@@ -83,9 +94,9 @@ const Menu = () => {
           </div>
         </div>
 
-        {/* Menu Cards Grid */}
+        <div className="text-center mb-6 text-brand-silver" role="status">{visible.length ? visible.length + (visible.length===1?' dish':' dishes') + (terms.length?' across all categories':'') : 'No dishes match. Try a shorter search.'} {terms.length>0 && <button type="button" className="text-brand-orange p-2 font-bold" onClick={()=>setQuery('')}>Clear search</button>}</div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-          {menuItems[activeTab].map((item) => (
+          {visible.map((item) => (
             <div
               key={item.id}
               className="glass-card hover:glass-card-hover rounded-3xl overflow-hidden flex flex-col transition-all duration-300 hover:-translate-y-1.5"
